@@ -1,0 +1,19 @@
+{
+  "name": "Ball Polyomino Puzzle",
+  "short_name": "BallPuzzle",
+  "description": "Заполняйте поле цветными фигурами из шаров. 100 уровней!",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101426",
+  "theme_color": "#101426",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

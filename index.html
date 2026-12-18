@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101426">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Ball Polyomino Puzzle - заполняйте поле цветными шарами-фигурами. 100 уровней!">
+  <title>Ball Polyomino Puzzle</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-logo">
+      <div class="logo-balls">
+        <span class="lb lb1"></span><span class="lb lb2"></span><span class="lb lb3"></span>
+        <span class="lb lb4"></span><span class="lb lb5"></span>
+      </div>
+      <h1>Ball Polyomino<br>Puzzle</h1>
+      <div class="splash-bar"><div class="splash-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Главное меню -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-wrap">
+      <header class="menu-header">
+        <div class="music-control">
+          <button class="icon-btn music-toggle" aria-label="Музыка">🎵</button>
+          <input type="range" class="volume-slider" min="0" max="100" value="35" aria-label="Громкость музыки">
+        </div>
+        <button class="icon-btn sound-toggle" aria-label="Звук">🔊</button>
+        <button class="icon-btn" data-action="theme" aria-label="Тема">🌓</button>
+      </header>
+
+      <div class="menu-hero">
+        <div class="hero-balls">
+          <span class="hb hb1"></span><span class="hb hb2"></span><span class="hb hb3"></span>
+          <span class="hb hb4"></span><span class="hb hb5"></span>
+        </div>
+        <h1 class="game-title">Ball Polyomino <span>Puzzle</span></h1>
+        <p class="game-subtitle">Заполни поле фигурами из шаров</p>
+      </div>
+
+      <div class="menu-stats">
+        <div class="stat-chip">🪙 <b id="coins-menu">0</b></div>
+        <div class="stat-chip">⭐ <b id="stars-total">0 / 300</b></div>
+      </div>
+
+      <button id="btn-continue" class="btn btn-primary btn-big">▶ Играть</button>
+
+      <div class="levels-section">
+        <h2>Уровни</h2>
+        <div id="level-grid" class="level-grid"></div>
+        <button id="reset-progress-btn" class="reset-progress" type="button">Сбросить прогресс</button>
+      </div>
+
+      <footer class="menu-footer">
+        <a href="privacy_policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Игровой экран -->
+  <div id="screen-game" class="screen">
+    <div class="game-wrap">
+      <header class="game-header">
+        <button class="icon-btn" data-action="menu" aria-label="В меню">🏠</button>
+        <div class="game-info">
+          <div class="info-line">
+            <span class="badge-level">Уровень <b id="level-display">1</b></span>
+            <span class="badge-diff" id="difficulty-display">Лёгкий</span>
+          </div>
+          <div class="info-line secondary">
+            <span>🧩 <b id="moves-display">0/0</b></span>
+            <span>⏱ <b id="timer-display">00:00</b></span>
+            <span>🪙 <b id="coins-game">0</b></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="music-control compact">
+            <button class="icon-btn music-toggle" aria-label="Музыка">🎵</button>
+            <input type="range" class="volume-slider" min="0" max="100" value="35" aria-label="Громкость музыки">
+          </div>
+          <button class="icon-btn sound-toggle" aria-label="Звук">🔊</button>
+          <button class="icon-btn" data-action="theme" aria-label="Тема">🌓</button>
+        </div>
+      </header>
+
+      <!-- Баннер инструкции на 1-м уровне -->
+      <div id="level1-guide" class="level1-guide" style="display:none;">
+        <span>✋ <b>Перетащите</b> фигуру на поле</span>
+        <span>👆 <b>2× тап</b> / <b>R</b> — поворот</span>
+        <span>↩ <b>Удержание</b> / <b>F</b> — отражение</span>
+      </div>
+
+      <div class="play-panel">
+        <main id="board-wrap">
+          <div id="game-board" class="board"></div>
+        </main>
+
+        <section class="hand-section">
+          <h3 class="section-label">Фигуры <span class="hint-text">— перетащите на поле</span></h3>
+          <div id="hand-pieces" class="hand-row"></div>
+        </section>
+      </div>
+
+      <footer class="controls">
+        <button id="hint-btn" class="ctrl-btn hint-btn" type="button" aria-label="Подсказка за 10 монет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"/><path d="M10 21h4"/>
+            <path d="M12 3a6.5 6.5 0 0 0-3.7 11.8c.7.5 1.2 1.3 1.2 2.2h5c0-.9.5-1.7 1.2-2.2A6.5 6.5 0 0 0 12 3Z"/>
+          </svg>
+          <span>Подсказка · 10</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Тост -->
+  <div id="toast" role="status"></div>
+
+  <!-- Обычное модальное окно -->
+  <div id="modal-message" class="modal-overlay">
+    <div class="modal">
+      <h3 id="message-title">Сообщение</h3>
+      <p id="message-body"></p>
+      <button class="btn btn-primary" data-close-modal>Понятно</button>
+    </div>
+  </div>
+
+  <!-- Обучающее окно (первый запуск) -->
+  <div id="modal-tutorial" class="modal-overlay">
+    <div class="modal">
+      <div class="tutorial-icon">🧩</div>
+      <h3>Как играть</h3>
+      <ul class="tutorial-list">
+        <li>🎯 Заполните <b>всё поле</b> фигурами из руки</li>
+        <li>✋ <b>Перетащите</b> фигуру на поле или коснитесь клетки</li>
+        <li>👆 <b>Двойное касание</b> фигуры — поворот, <b>удержание</b> — отражение (на сложных уровнях)</li>
+        <li>↩ Убрать фигуру с поля — просто перетащите её обратно в руку</li>
+        <li>💡 Застряли? Используйте подсказку за внутриигровые монеты</li>
+      </ul>
+      <button id="tutorial-close" class="btn btn-primary">Начать игру</button>
+    </div>
+  </div>
+
+  <!-- Окно победы -->
+  <div id="modal-win" class="modal-overlay">
+    <div class="modal modal-win">
+      <div class="win-burst">🎉</div>
+      <h3 id="win-title">Уровень пройден!</h3>
+      <div id="win-stars" class="win-stars"></div>
+      <p id="win-stats"></p>
+      <div class="win-actions">
+        <button id="win-menu-btn" class="btn btn-secondary">🏠 Меню</button>
+        <button id="win-retry-btn" class="btn btn-secondary">🔁 Заново</button>
+        <button id="win-next-btn" class="btn btn-primary">▶ Далее</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
