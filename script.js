@@ -1,8 +1,8 @@
 // ==========================================================
 // Ball Polyomino Puzzle - script.js
-// Полная игровая логика: drag & drop, поворот/отражение,
-// солвер для подсказок, прогресс, звёзды, монеты, звуки и MP3.
-// Без рекламы и VK Bridge.
+// Полная игровая логика: drag & drop, поворот по клику,
+// отражение по удержанию, солвер, прогресс, звёзды, монеты,
+// звуки и фоновая музыка.
 // ==========================================================
 'use strict';
 
@@ -498,17 +498,6 @@ function reflectPiece(piece) {
   FX.play('rotate');
 }
 
-let lastTap = { id: null, time: 0 };
-function registerTap(pieceId) {
-  const now = performance.now();
-  if (lastTap.id === pieceId && now - lastTap.time < 350) {
-    lastTap = { id: null, time: 0 };
-    return true;
-  }
-  lastTap = { id: pieceId, time: now };
-  return false;
-}
-
 function canPlace(cells) {
   for (const [r, c] of cells) {
     if (r < 0 || r >= G.level.height || c < 0 || c >= G.level.width) return false;
@@ -620,7 +609,6 @@ function startPieceDrag(e, piece, from) {
   drag.pressTimer = setTimeout(() => {
     if (drag && !drag.moved && G.level.reflect) {
       drag.longFired = true;
-      lastTap = { id: null, time: 0 };
       reflectPiece(drag.piece);
       if (navigator.vibrate) { try { navigator.vibrate(30); } catch (err) { /* ignore */ } }
       drag.ghost.innerHTML = '';
@@ -698,7 +686,7 @@ function onDragEnd() {
   clearPreview();
 
   if (!d.moved) {
-    if (registerTap(d.piece.id)) rotatePiece(d.piece);
+    if (!d.longFired) rotatePiece(d.piece);
     return;
   }
 
@@ -1025,6 +1013,7 @@ function init() {
 
   $('btn-continue').addEventListener('click', () => {
     FX.ensure();
+    BGM.start();
     const idx = Math.min(save.unlocked, LEVELS.length) - 1;
     startLevel(Math.max(0, idx));
   });
